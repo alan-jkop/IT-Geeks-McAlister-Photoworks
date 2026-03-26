@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>McAlister Photoworks — Film, Prints & Frames · Columbus, OH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">
+      <svg width="30" height="30" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="12.5" stroke="#c8102e" stroke-width="1.4"/>
+        <circle cx="14" cy="14" r="5" stroke="#c8102e" stroke-width="1.4"/>
+        <line x1="14" y1="1.5" x2="14" y2="9" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="14" y1="19" x2="14" y2="26.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="2.62" y1="7.5" x2="9.12" y2="11.25" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="18.88" y1="16.75" x2="25.38" y2="20.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="2.62" y1="20.5" x2="9.12" y2="16.75" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="18.88" y1="11.25" x2="25.38" y2="7.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      McAlister <em>Photoworks</em>
+    </div>
+    <ul class="nav-links">
+      <li><span class="nav-link active" data-view="home" onclick="navigate('home')">Home</span></li>
+      <li><span class="nav-link" data-view="film" onclick="navigate('film')">Film &amp; Lab</span></li>
+      <li><span class="nav-link nav-link-external" onclick="window.open('https://photofinale.com','_blank')">Prints <span class="ext-icon">↗</span></span></li>
+      <li><span class="nav-link" data-view="framing" onclick="navigate('framing')">Framing</span></li>
+      <li><span class="nav-link" data-view="passport" onclick="navigate('passport')">Passport Photos</span></li>
+      <li><span class="nav-link" data-view="cameras" onclick="navigate('cameras')">Vintage Cameras</span></li>
+      <li><span class="nav-link" data-view="contact" onclick="navigate('contact')">Contact</span></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+      <button class="nav-icon-btn" title="Search" onclick="showToastMsg('Search coming soon!')">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav-icon-btn" title="Cart" id="cartBtn" onclick="showToastMsg('View cart coming soon!')">
+        <svg width="16" height="15" viewBox="0 0 18 17" fill="none"><path d="M1 1h2.2l1.5 7h9.6l1.2-5H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="14.5" r="1.25" fill="currentColor"/><circle cx="13.5" cy="14.5" r="1.25" fill="currentColor"/></svg>
+        <span class="cart-dot" id="cartDot"></span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-cta" onclick="navigate('contact')">Book a Visit</button>
+      <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile-overlay" id="mobileNavOverlay">
+  <span class="nav-mobile-item" onclick="navigate('home')">Home</span>
+  <span class="nav-mobile-item" onclick="navigate('film')">Film &amp; Lab</span>
+  <span class="nav-mobile-item" onclick="window.open('https://photofinale.com','_blank'); closeMobileNav()">Prints</span>
+  <span class="nav-mobile-item" onclick="navigate('framing')">Framing</span>
+  <span class="nav-mobile-item" onclick="navigate('passport')">Passport Photos</span>
+  <span class="nav-mobile-item" onclick="navigate('cameras')">Vintage Cameras</span>
+  <span class="nav-mobile-item" onclick="navigate('contact')">Contact</span>
+</div>
+
+<main>
+<div class="view active" id="view-home">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Columbus, Ohio · Est. 2009</span>
+      </div>
+      <h1 class="hero-headline">Where Film<br>Finds Its <em>Home.</em></h1>
+      <p class="hero-sub">Processing, printing, framing, and vintage cameras — all under one roof.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="scrollToSection('services')">Explore Services <span class="arrow">↗</span></button>
+        <button class="btn btn-outline" onclick="scrollToSection('gallery')">View Our Work</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div><span class="hero-scroll-text">Scroll</span></div>
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="stat-item"><div class="stat-num" data-count="15">0</div><div class="stat-label">Years in Business</div></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><div class="stat-num" data-count="8000">0</div><div class="stat-label">Rolls Processed</div></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><div class="stat-num" data-count="500">0</div><div class="stat-label">Cameras Sold</div></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><div class="stat-num" data-count="99">0</div><div class="stat-label">% Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="brand-intro" id="about">
+  <div class="wrap">
+    <div class="brand-intro-grid">
+      <div class="brand-intro-text">
+        <span class="label reveal">About Us</span>
+        <h2 class="reveal d1">A Small Studio<br>with a Big Love<br>for Photography.</h2>
+        <p class="reveal d2">McAlister Photoworks started as a passion project in a tiny Columbus darkroom. Fifteen years later we're still doing the same thing — processing your film with care, printing it beautifully, and framing it like it deserves.</p>
+        <p class="reveal d3">Whether you're picking up your first roll of Kodak Gold or hunting for a vintage Leica, we treat every customer like a fellow photographer — because that's exactly what we are.</p>
+        <div class="reveal d4" style="display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="scrollToSection('about')">Our Story</button>
+          <button class="btn btn-ghost btn-sm" onclick="scrollToSection('services')">What We Offer</button>
+        </div>
+        <div class="brand-signature reveal d5">McAlister Photoworks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-header-left"><span class="label reveal">What We Do</span><h2 class="reveal d1">Our Services</h2></div>
+      <div class="section-header-right reveal d2"><button class="btn btn-ghost btn-sm">View All Services</button></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal d1"><div class="service-body"><div class="service-icon-wrap">🎞️</div><div class="service-title">Film Processing</div><div class="service-desc">C-41, B&W, E-6 slide, and push/pull development. Every roll handled in-house with meticulous care.</div><div class="service-link">Start an order <span class="service-arrow">↗</span></div></div></div>
+      <div class="service-card reveal d2"><div class="service-body"><div class="service-icon-wrap">🖨️</div><div class="service-title">Custom Printing</div><div class="service-desc">Fine art prints from film or digital. 4×6 to 20×30, lustre or matte, archival-grade paper.</div><div class="service-link">Order prints <span class="service-arrow">↗</span></div></div></div>
+      <div class="service-card reveal d3"><div class="service-body"><div class="service-icon-wrap">🖼️</div><div class="service-title">Custom Framing</div><div class="service-desc">Bring your artwork in-store. Choose from hundreds of mouldings and acid-free mats. Ready in 7–10 days.</div><div class="service-link">Learn more <span class="service-arrow">↗</span></div></div></div>
+      <div class="service-card reveal d4"><div class="service-body"><div class="service-icon-wrap">📷</div><div class="service-title">Vintage Cameras</div><div class="service-desc">Hand-picked, lab-tested film cameras. Every piece is cleaned and verified before it hits the shelf.</div><div class="service-link">Browse cameras <span class="service-arrow">↗</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="gallery-header">
+      <span class="label reveal">Featured Work</span>
+      <h2 class="reveal d1">Shot on Film.</h2>
+      <p class="reveal d2">A selection of photographs developed and printed right here in our lab.</p>
+    </div>
+    <div class="gallery-grid reveal-scale">
+      <div class="gallery-item"><img src="assets/Gemini_Generated_Image_8l7ec48l7ec48l7e.png" alt="Mountain landscape"/><div class="gallery-overlay"><span class="gallery-overlay-text">Kodak Portra 400 · Mountain landscape</span></div></div>
+      <div class="gallery-item"><img src="assets/Gemini_Generated_Image_sjvvo5sjvvo5sjvv.png" alt="Street photography"/><div class="gallery-overlay"><span class="gallery-overlay-text">Fujifilm Superia · Street</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&h=500&q=85&auto=format&fit=crop" alt="Portrait"/><div class="gallery-overlay"><span class="gallery-overlay-text">Ilford HP5 · Portrait</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?w=700&h=500&q=85&auto=format&fit=crop" alt="Architecture"/><div class="gallery-overlay"><span class="gallery-overlay-text">Kodak Gold 200 · Architecture</span></div></div>
+      <div class="gallery-item"><img src="assets/Gemini_Generated_Image_6uqdq76uqdq76uqd.png" alt="Botanical"/><div class="gallery-overlay"><span class="gallery-overlay-text">Lomography camera house</span></div></div>
+    </div>
+    <div class="gallery-cta reveal"><button class="btn btn-outline">See Full Gallery <span class="arrow">→</span></button></div>
+  </div>
+</section>
+
+<!-- SHOP PREVIEW -->
+ 
+<section class="shop-preview" id="shop">
+  <div class="wrap">
+    <div class="section-header" style="margin-bottom:40px">
+      <div class="section-header-left"><span class="label reveal">The Shop</span><h2 class="reveal d1">Film &amp; Gear</h2></div>
+      <div class="section-header-right reveal d2"><button class="btn btn-ghost btn-sm" onclick="navigate('film')">Shop All →</button></div>
+    </div>
+    <div class="shop-scroll-row reveal">
+      <div class="shop-card" data-detail-key="kodak-gold-200"><div class="shop-card-img"><span class="shop-card-badge badge-popular">Popular</span><img src="assets/Gemini_Generated_Image_1jyyox1jyyox1jyy.png" alt="Kodak Gold 200"/></div><div class="shop-card-body"><div class="shop-card-name">Kodak Gold 200</div><div class="shop-card-sub">35mm · Color · ISO 200</div><div class="shop-card-footer"><span class="shop-card-price">$12.99</span><button class="shop-add-btn" onclick="addToCart('Kodak Gold 200')">+</button></div></div></div>
+      <div class="shop-card" data-detail-key="kodak-portra-400"><div class="shop-card-img"><img src="assets/unnamed.jpg" alt="Kodak Portra 400"/></div><div class="shop-card-body"><div class="shop-card-name">Kodak Portra 400</div><div class="shop-card-sub">35mm · Color · ISO 400</div><div class="shop-card-footer"><span class="shop-card-price">$19.99</span><button class="shop-add-btn" onclick="addToCart('Kodak Portra 400')">+</button></div></div></div>
+      <div class="shop-card" data-detail-key="ilford-hp5-plus"><div class="shop-card-img"><span class="shop-card-badge badge-popular">Popular</span><img src="assets/Gemini_Generated_Image_qptefbqptefbqpte.png" alt="Ilford HP5"/></div><div class="shop-card-body"><div class="shop-card-name">Ilford HP5 Plus 400</div><div class="shop-card-sub">35mm · B&amp;W · ISO 400</div><div class="shop-card-footer"><span class="shop-card-price">$13.99</span><button class="shop-add-btn" onclick="addToCart('Ilford HP5 Plus')">+</button></div></div></div>
+      <div class="shop-card" data-detail-key="fujifilm-superia-400"><div class="shop-card-img"><span class="shop-card-badge badge-new">New</span><img src="assets/Gemini_Generated_Image_sjvvo5sjvvo5sjvv.png" alt="Fujifilm Superia"/></div><div class="shop-card-body"><div class="shop-card-name">Fujifilm Superia 400</div><div class="shop-card-sub">35mm · Color · ISO 400</div><div class="shop-card-footer"><span class="shop-card-price">$13.49</span><button class="shop-add-btn" onclick="addToCart('Fujifilm Superia 400')">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+  <div class="why-us-bg"><img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?w=1800&h=900&q=80&auto=format&fit=crop" alt="Darkroom"/></div>
+  <div class="wrap">
+    <div class="why-us-header">
+      <span class="label reveal">Why McAlister</span>
+      <h2 class="reveal d1">Built on Film, Driven<br>by <em style="font-style:italic;color:var(--red)">Craft.</em></h2>
+      <p class="reveal d2">We do one thing, and we do it properly. Here's what sets us apart.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal d1"><div class="why-num">01</div><div class="why-icon">🎞️</div><div class="why-title">Analog-Only Expertise</div><div class="why-desc">We don't moonlight as a digital studio. Every person on our team is a film photographer first.</div></div>
+      <div class="why-item reveal d2"><div class="why-num">02</div><div class="why-icon">🔬</div><div class="why-title">In-House Lab</div><div class="why-desc">We mix our own chemistry, monitor temperatures obsessively, and run fresh batches daily.</div></div>
+      <div class="why-item reveal d3"><div class="why-num">03</div><div class="why-icon">📐</div><div class="why-title">Master Framers</div><div class="why-desc">Custom framing done by hand, with UV-protective glass and acid-free materials as standard.</div></div>
+      <div class="why-item reveal d4"><div class="why-num">04</div><div class="why-icon">🤝</div><div class="why-title">30-Day Guarantee</div><div class="why-desc">Every camera we sell is lab-tested. Every frame we build is guaranteed.</div></div>
+      <div class="why-item reveal d5"><div class="why-num">05</div><div class="why-icon">💬</div><div class="why-title">Real Advice</div><div class="why-desc">Ask us anything. Straight answers, not a sales pitch.</div></div>
+      <div class="why-item reveal d6"><div class="why-num">06</div><div class="why-icon">📍</div><div class="why-title">Columbus-Based</div><div class="why-desc">Part of the Columbus creative community for fifteen years — showing up, staying put, doing good work.</div></div>
+    </div>
+    <div class="why-cta reveal d3">
+      <button class="btn btn-primary" onclick="scrollToSection('shop')">Browse the Shop</button>
+      <button class="btn btn-outline" onclick="navigate('contact')">Get in Touch</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="testimonials-header"><span class="label reveal">From Our Customers</span><h2 class="reveal d1">What People Are Saying</h2></div>
+    <div class="testi-grid">
+      <div class="testi-card reveal d1"><div class="testi-quote-icon">"</div><div class="testi-text">I've been shooting film for twelve years. McAlister is the only lab I trust with my Portra. The scans are clean, the turnaround is fast, and they actually care.</div><div class="testi-author"><div class="testi-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&q=80&auto=format&fit=crop&crop=face" alt="Marcus T."/></div><div><div class="testi-name">Marcus T.</div><div class="testi-role">Wedding Photographer · Columbus</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card reveal d2"><div class="testi-quote-icon">"</div><div class="testi-text">Found a mint Olympus OM-1 on their shelf for $80. Tested it, loaded it, shot a whole roll the same afternoon. Still can't believe places like this exist.</div><div class="testi-author"><div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&q=80&auto=format&fit=crop&crop=face" alt="Sara K."/></div><div><div class="testi-name">Sara K.</div><div class="testi-role">Student Photographer · OSU</div><div class="testi-stars">★★★★★</div></div></div></div>
+      <div class="testi-card reveal d3"><div class="testi-quote-icon">"</div><div class="testi-text">Had a print custom framed for my grandmother's portrait. They matched the mat to the warmth of the film grain perfectly. It looks like art. Because it is.</div><div class="testi-author"><div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&q=80&auto=format&fit=crop&crop=face" alt="James W."/></div><div><div class="testi-name">James W.</div><div class="testi-role">Long-time customer</div><div class="testi-stars">★★★★★</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-bg"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1800&h=900&q=80&auto=format&fit=crop" alt="Photography CTA"/></div>
+  <div class="wrap">
+    <span class="label reveal" style="margin-bottom:20px;display:block">Ready to Shoot?</span>
+    <h2 class="reveal d1">Your Next Roll<br>Starts Here.</h2>
+    <p class="reveal d2">Drop in, mail it in, or browse our shop online. Film processing, custom prints, expert framing — we've got you covered.</p>
+    <div class="cta-banner-actions reveal d3">
+      <button class="btn btn-primary">Start Your Order <span class="arrow">↗</span></button>
+      <button class="btn btn-outline" onclick="scrollToSection('shop')">Browse the Shop</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="#c8102e" stroke-width="1.4"/><circle cx="14" cy="14" r="5" stroke="#c8102e" stroke-width="1.4"/><line x1="14" y1="1.5" x2="14" y2="9" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/><line x1="14" y1="19" x2="14" y2="26.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/><line x1="2.62" y1="7.5" x2="9.12" y2="11.25" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/><line x1="18.88" y1="16.75" x2="25.38" y2="20.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/><line x1="2.62" y1="20.5" x2="9.12" y2="16.75" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/><line x1="18.88" y1="11.25" x2="25.38" y2="7.5" stroke="#c8102e" stroke-width="1.2" stroke-linecap="round"/></svg>
+          McAlister <em>Photoworks</em>
+        </div>
+        <p class="footer-tagline">A small studio with a big love for photography. Film, prints, frames, and everything in between.</p>
+        <div class="footer-social"><span class="social-icon">𝕏</span><span class="social-icon">📷</span><span class="social-icon">👤</span><span class="social-icon">▶</span></div>
+      </div>
+      <div>
+        <div class="footer-col-h">Products</div>
+        <div class="footer-links">
+          <span class="footer-link" onclick="navigate('film')">Film Stock</span>
+          <span class="footer-link" onclick="navigate('framing')">Standard Frames</span>
+          <span class="footer-link" onclick="navigate('cameras')">Vintage Cameras</span>
+          <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Print Orders ↗</span>
+          <span class="footer-link">Gift Cards</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-h">Services</div>
+        <div class="footer-links">
+          <span class="footer-link">Film Processing</span>
+          <span class="footer-link">Custom Framing</span>
+          <span class="footer-link" onclick="navigate('passport')">Passport Photos</span>
+          <span class="footer-link">Photo Scanning</span>
+          <span class="footer-link">Camera Repair</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-h">Visit Us</div>
+        <div class="footer-addr">123 Camera Lane<br>Columbus, OH 43201<br><br>📞 (614) 555-0142<br>✉ hello@mcalisterphoto.com<br><br>Mon–Sat 9am – 6pm<br>Sunday 11am – 4pm</div>
+        <div style="margin-top:20px">
+          <div class="footer-col-h" style="margin-bottom:10px">Newsletter</div>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="your@email.com"/>
+            <button style="width:100%;background:var(--red);color:#fff;border:none;border-radius:var(--r-pill);height:38px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600" onclick="showToastMsg('Subscribed! Welcome to the community.')">Subscribe →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 McAlister Photoworks. All rights reserved.</span>
+      <div class="footer-bottom-links"><span class="footer-bottom-link">Privacy Policy</span><span class="footer-bottom-link">Terms</span><span class="footer-bottom-link">Shipping</span></div>
+    </div>
+  </div>
+</footer>
+
+</div>
+<div class="view" id="view-film">
+    <div class="page-wrapper">
+      <!-- Breadcrumb -->
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Film</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- SECTION A: Film Processing Services -->
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-label fade-up fade-up-1">
+            <div class="page-hero-label-dot"></div>
+            <span class="label-caps">Film Lab Services</span>
+          </div>
+          <h1 class="fade-up fade-up-2">We Still Shoot Film.</h1>
+          <p class="page-hero-sub fade-up fade-up-3">Drop off your rolls. We develop, scan, and digitize — with the care
+            your memories deserve. Every frame handled by people who genuinely love this stuff.</p>
+        </div>
+      </section>
+
+      <section class="section-sm">
+        <div class="container">
+          <div class="service-icon-grid fade-up fade-up-2">
+            <div class="service-icon-card">
+              <span class="name">C-41 Color Processing</span>
+            </div>
+            <div class="service-icon-card">
+            
+              <span class="name">Black & White Processing</span>
+            </div>
+            <div class="service-icon-card">
+            
+              <span class="name">E-6 Slide Film</span>
+            </div>
+            <div class="service-icon-card">
+           
+              <span class="name">Film Scanning & Digitizing</span>
+            </div>
+            <div class="service-icon-card">
+             
+              <span class="name">Push / Pull Processing</span>
+            </div>
+          </div>
+
+          <div class="cta-box fade-up fade-up-3" style="margin-top: 16px;">
+            <div>
+              <h3 style="color:var(--text); margin-bottom:6px;">Ready to drop off your rolls?</h3>
+              <p style="font-size:14.5px; color:var(--text-muted); max-width:460px;">Place your film order online and
+                drop off at the studio, or walk in any time we're open. Full pricing is on our order portal.</p>
+              <div class="cta-box-note">
+                <span class="lock-icon">🔒</span>
+                <span>You'll be taken to our secure order portal (Photo Finale)</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+              <a href="https://photofinale.com" target="_blank" class="btn btn-primary">Order Film Processing →</a>
+              <span style="font-size:12px; color:var(--text-dim);">See full pricing on our order portal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION DIVIDER -->
+      <div class="section-divider">
+        <div class="divider-chip">— Also Available In Store —</div>
+      </div>
+
+      <!-- SECTION B: Shop Film Stock -->
+      <section class="section">
+        <div class="container">
+          <div style="margin-bottom: 40px;" class="fade-up">
+            <p class="label-caps" style="margin-bottom:10px;">Shop Film Stock</p>
+            <h2>Stock Up Before You Shoot.</h2>
+            <p style="margin-top:12px; font-size:16px; max-width:520px;">35mm, 120, and specialty films — available in
+              store and online. We keep a rotating selection, so check back often.</p>
+          </div>
+
+          <div class="grid-3">
+            <!-- Film product cards -->
+            <div class="card product-card fade-up fade-up-1" data-detail-key="kodak-gold-200">
+              <div class="img-placeholder spacing"
+                style="background: linear-gradient(135deg, #2a1a00 0%, #4a2800 100%); height:200px;">
+                <img src="assets/Gemini_Generated_Image_1jyyox1jyyox1jyy.png" alt="Description of the image">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Kodak Gold 200</div>
+                <div class="product-meta">35mm — 36 exp</div>
+                <div class="product-price-row">
+                  <span class="product-price">$12.99</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-2" data-detail-key="ilford-hp5-plus">
+              <div class="img-placeholder spacing"
+                style="background: linear-gradient(135deg, #111820 0%, #1a2535 100%); height:200px;">
+                <img src="assets/Gemini_Generated_Image_qptefbqptefbqpte.png" alt="Description of the image">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Ilford HP5 Plus</div>
+                <div class="product-meta">35mm — 36 exp</div>
+                <div class="product-price-row">
+                  <span class="product-price">$11.50</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-3" data-detail-key="fujifilm-superia-400">
+              <div class="img-placeholder spacing"
+                style="background: linear-gradient(135deg, #1a2200 0%, #2a3500 100%); height:200px;">
+
+                <img src="assets/Gemini_Generated_Image_sjvvo5sjvvo5sjvv.png" alt="Description of the image">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Fujifilm Superia 400</div>
+                <div class="product-meta">35mm — 36 exp</div>
+                <div class="product-price-row">
+                  <span class="product-price">$10.99</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-1" data-detail-key="kodak-portra-400">
+              <div class="img-placeholder spacing"
+                style="background: linear-gradient(135deg, #1a0000 0%, #2d0a0a 100%); height:200px;">
+                <img src="assets/unnamed.jpg">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Kodak Portra 400</div>
+                <div class="product-meta">120 Medium Format</div>
+                <div class="product-price-row">
+                  <span class="product-price">$16.99</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-2" data-detail-key="cinestill-800t">
+              <div class="img-placeholder spacing"
+                style="background: linear-gradient(135deg, #001020 0%, #002030 100%); height:200px;">
+                <img src="assets/Gemini_Generated_Image_115q9v115q9v115q.png">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Cinestill 800T</div>
+                <div class="product-meta">35mm — 36 exp</div>
+                <div class="product-price-row">
+                  <span class="product-price">$24.99</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-3" data-detail-key="lomography-color-100">
+              <div class="img-placeholder spacing "
+                style="background: linear-gradient(135deg, #200010 0%, #380020 100%); height:200px;">
+                <img src="assets/Gemini_Generated_Image_6uqdq76uqdq76uqd.png">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Lomography Color 100</div>
+                <div class="product-meta">120 Medium Format</div>
+                <div class="product-price-row">
+                  <span class="product-price">$14.50</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo
+                  Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: FRAMING
+============================================================ -->
+  <div class="view" id="view-framing">
+    <div class="page-wrapper">
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Framing</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- SECTION A: Custom Framing Services -->
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-label fade-up fade-up-1">
+            <div class="page-hero-label-dot"></div>
+            <span class="label-caps">Custom Framing Services</span>
+          </div>
+          <h1 class="fade-up fade-up-2">Custom Framing,<br><em>Done Right.</em></h1>
+          <p class="page-hero-sub fade-up fade-up-3">Bring in your print, poster, artwork, or photo — we'll frame it
+            beautifully. Over 100 frame styles and mat options to choose from. Small-batch, done with care.</p>
+        </div>
+      </section>
+
+      <section class="section-sm">
+        <div class="container">
+          <p class="label-caps fade-up" style="margin-bottom:16px;">How It Works</p>
+
+          <div class="steps-row fade-up fade-up-2">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-title">Bring Your Artwork In</div>
+              <div class="step-desc">Walk in with your print, poster, photo, or piece. No appointment needed — we love
+                seeing what people bring through the door.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-title">Choose Frame & Mat</div>
+              <div class="step-desc">Browse 100+ frame styles and dozens of mat colors. We'll help you find the
+                combination that suits your piece perfectly.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-title">Pick Up in 7–10 Days</div>
+              <div class="step-desc">We'll call you when it's ready. Your piece will be beautifully framed, protected,
+                and ready to hang.</div>
+            </div>
+          </div>
+
+          <div class="instore-notice fade-up fade-up-3">
+            <strong>In-store service only.</strong> Custom framing is done in our Columbus studio and isn't available
+            for online ordering — we like to meet you and see your piece in person before we touch it.
+          </div>
+
+          <div class="fade-up fade-up-4" style="margin-top:8px;">
+            <a class="btn btn-primary" onclick="showPage('contact')">Get a Free Estimate — Contact Us</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION DIVIDER -->
+      <div class="section-divider">
+        <div class="divider-chip">— Ready to Ship —</div>
+      </div>
+      <!-- SECTION B: Shop Standard Frames -->
+      <section class="section">
+        <div class="container">
+          <div style="margin-bottom: 36px;" class="fade-up">
+            <p class="label-caps" style="margin-bottom:10px;">Shop Standard Frames</p>
+            <h2>Quality Frames, Ready to Go.</h2>
+            <p style="margin-top:12px; font-size:16px; max-width:520px;">Popular sizes, quality materials, ships fast.
+              If you need something more specific, come see us for custom work.</p>
+          </div>
+
+          <!-- Filter row -->
+          <div class="filter-row fade-up fade-up-1">
+            <span class="filter-label">Size:</span>
+            <span class="filter-chip active" onclick="filterFrames(this, 'all')">All</span>
+            <span class="filter-chip" onclick="filterFrames(this, '4x6')">4×6</span>
+            <span class="filter-chip" onclick="filterFrames(this, '5x7')">5×7</span>
+            <span class="filter-chip" onclick="filterFrames(this, '8x10')">8×10</span>
+            <span class="filter-chip" onclick="filterFrames(this, '11x14')">11×14</span>
+            <span class="filter-chip" onclick="filterFrames(this, '16x20')">16×20</span>
+          </div>
+
+          <div class="grid-3" id="framesGrid">
+            <div class="card product-card fade-up fade-up-1" data-size="8x10" data-detail-key="classic-black-wood-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+              <img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_06_54_PM.png">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Classic Black Wood Frame</div>
+                <div class="product-meta">8×10 — Solid Wood</div>
+                <div class="product-price-row">
+                  <span class="product-price">$28.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-2" data-size="5x7" data-detail-key="natural-walnut-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+<img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_06_56_PM.png">
+              </div>
+              <div class="product-card-body">
+                <div class="product-name">Natural Walnut Frame</div>
+                <div class="product-meta">8×10 — Real Walnut Wood</div>
+                <div class="product-price-row">
+                  <span class="product-price">$22.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-3" data-size="11x14" data-detail-key="antique-gold-gallery-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+              <img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_06_58_PM.png"></div>
+              <div class="product-card-body">
+                <div class="product-name">Antique Gold Gallery Frame</div>
+                <div class="product-meta">8×10 — Gallery Style</div>
+                <div class="product-price-row">
+                  <span class="product-price">$44.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-1" data-size="4x6" data-detail-key="slim-matte-white-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+              <img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_06_59_PM.png"></div>
+              <div class="product-card-body">
+                <div class="product-name">Slim Matte White Frame</div>
+                <div class="product-meta">4×6 — Matte Finish</div>
+                <div class="product-price-row">
+                  <span class="product-price">$14.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-2" data-size="16x20" data-detail-key="dark-espresso-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+              <img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_07_01_PM.png"></div>
+              <div class="product-card-body">
+                <div class="product-name">Dark Espresso Frame</div>
+                <div class="product-meta">8×10 — Solid Wood</div>
+                <div class="product-price-row">
+                  <span class="product-price">$58.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card product-card fade-up fade-up-3" data-size="8x10" data-detail-key="thin-rose-gold-frame">
+              <div class="img-placeholder frame-img" style="height:200px;">
+              <img src="assets/McAlister-Photoworks-—-Shop-03-23-2026_07_04_PM.png"></div>
+              <div class="product-card-body">
+                <div class="product-name">Thin Rose Gold Frame</div>
+                <div class="product-meta">5×7 — Metal</div>
+                <div class="product-price-row">
+                  <span class="product-price">$32.00</span>
+                  <button class="btn btn-primary btn-sm" onclick="addToCart()">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo
+                  Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: PASSPORT PHOTOS
+============================================================ -->
+  <div class="view" id="view-product-detail">
+    <div class="page-wrapper">
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="bc-link" id="detailBreadcrumbCategory" onclick="navigate('film')">Film</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="bc-link" id="detailBreadcrumbCollection" onclick="navigate('film')">Shop Film Stock</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current" id="detailBreadcrumbTitle">Kodak Gold 200</span>
+          </div>
+        </nav>
+      </div>
+
+      <section class="section" style="padding-top:20px;">
+        <div class="container">
+          <div class="detail-layout">
+            <div class="detail-gallery">
+              <div class="main-img" id="detailMainImg">
+                <img id="detailMainImgEl" src="" alt="" />
+              </div>
+              <div class="thumb-row" id="detailThumbRow"></div>
+            </div>
+
+            <div class="detail-info">
+              <div class="detail-brand" id="detailBrand">KODAK</div>
+              <h1 id="detailTitle">Kodak Gold 200</h1>
+              <div class="stars">
+                <span class="star-row" id="detailStars">★★★★★</span>
+                <span class="review-ct" id="detailReviews">4.2 · 38 reviews</span>
+              </div>
+
+              <div class="detail-price" id="detailPriceText">$12.99</div>
+              <div class="price-sub" id="detailPriceSub">$36.99 for 3-pack · $57.99 for 5-pack</div>
+
+              <div class="spec-chips" id="detailSpecChips"></div>
+
+              <div id="detailOptionBlock">
+                <div class="selector-label" id="detailOptionLabel">Quantity</div>
+                <div class="tile-row" id="detailOptionTiles"></div>
+              </div>
+
+              <div class="selector-label" id="detailQtyHeading">How Many Packs</div>
+              <div class="qty-wrap">
+                <button class="qty-btn" onclick="adjustDetailQty(-1)">−</button>
+                <span class="qty-num" id="detailQty">1</span>
+                <button class="qty-btn" onclick="adjustDetailQty(1)">+</button>
+              </div>
+
+              <button class="btn btn-primary btn-fw" id="detailAddBtn" onclick="addDetailItemToCart()">Add to Cart — $12.99</button>
+              <button class="btn btn-outline btn-fw" style="margin-top:12px;" onclick="showToastMsg('Saved for later')">♡ Save for Later</button>
+
+              <div class="detail-divider"></div>
+
+              <div class="about-heading" id="detailAboutHeading">About This Film</div>
+              <div class="about-body" id="detailAboutBody"></div>
+
+              <div class="detail-divider"></div>
+
+              <div class="accordion open" id="detailTechnicalAcc">
+                <div class="acc-head" onclick="toggleAcc('detailTechnicalAcc')">
+                  <div class="acc-title">Technical Details</div>
+                  <div class="acc-arrow">▾</div>
+                </div>
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <table class="spec-table">
+                      <tbody id="detailSpecsTable"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ship-rows" id="detailShipRows"></div>
+            </div>
+          </div>
+
+          <section class="related-section">
+            <h2 class="related-heading">You Might Also Like</h2>
+            <p class="related-sub" id="detailRelatedSub">A few more rolls worth loading up on.</p>
+            <div class="scroll-row" id="detailRelatedRow"></div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="view" id="view-passport">
+    <div class="page-wrapper">
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Passport Photos</span>
+          </div>
+        </nav>
+      </div>
+
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-label fade-up fade-up-1">
+            <div class="page-hero-label-dot"></div>
+            <span class="label-caps">In-Store Service</span>
+          </div>
+          <h1 class="fade-up fade-up-2">Passport Photos<br>in 5 Minutes.</h1>
+          <p class="page-hero-sub fade-up fade-up-3">Professional, compliance-guaranteed photos for US passports, visas,
+            and government IDs. No appointment needed — just walk in.</p>
+        </div>
+      </section>
+
+      <section class="section-sm">
+        <div class="container">
+          <!-- Trust badges -->
+          <div class="trust-row fade-up fade-up-2">
+            <div class="trust-badge">
+              <span class="icon">🖨️</span>
+              <span class="label">Printed On-Site</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">✅</span>
+              <span class="label">Compliance Guaranteed</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">⚡</span>
+              <span class="label">Ready in 5 Minutes</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">🚶</span>
+              <span class="label">No Appointment Needed</span>
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div style="margin: 48px 0;" class="fade-up fade-up-3">
+            <p class="label-caps" style="margin-bottom: 16px;">Services & Pricing</p>
+            <div class="card" style="overflow:hidden;">
+              <table class="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>What's Included</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>US Passport Photo</strong></td>
+                    <td><span class="pricing-price">$15</span></td>
+                    <td><span class="pricing-note">2 printed copies — meets all State Dept. requirements</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Visa Photo</strong></td>
+                    <td><span class="pricing-price">$15</span></td>
+                    <td><span class="pricing-note">Any country's specifications — just let us know which</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ID / Badge Photo</strong></td>
+                    <td><span class="pricing-price">$12</span></td>
+                    <td><span class="pricing-note">Digital file or printed — your choice</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Child / Infant Photo</strong></td>
+                    <td><span class="pricing-price">$15</span></td>
+                    <td><span class="pricing-note">We have experience with the little ones — promise</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- What to bring -->
+          <div class="fade-up fade-up-2">
+            <p class="label-caps" style="margin-bottom: 8px;">What to Know Before You Come In</p>
+            <p style="font-size:15px; color:var(--text-muted); margin-bottom:20px; max-width:600px;">Nothing fancy
+              required — just show up. Here's a quick rundown of what helps and what to avoid.</p>
+
+            <div class="bring-grid">
+              <div class="bring-card">
+                <h4>✅ What to Wear / Do</h4>
+                <div class="bring-list">
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Wear everyday clothes (no uniforms)
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Keep your natural hair — any style is fine
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Glasses off (State Dept. requirement)
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Neutral expression, mouth closed
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Religious headwear OK with documentation
+                  </div>
+                </div>
+              </div>
+              <div class="bring-card">
+                <h4>❌ What to Avoid</h4>
+                <div class="bring-list">
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Heavy makeup that changes facial structure
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Hats or head coverings (non-religious)
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Busy patterned clothing
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>Sunglasses or tinted lenses
+                  </div>
+                  <div class="bring-item">
+                    <div class="bring-dot"></div>No selfies or photos from your phone
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guarantee note -->
+          <div class="note-box fade-up" style="margin-top: 40px;">
+            <span class="note-box-icon">🛡️</span>
+            <p><strong>Our guarantee:</strong> We follow all State Department guidelines for US passport photos. If your
+              photo is rejected for compliance reasons, bring it back and we'll reshoot for free. No questions, no
+              hassle.</p>
+          </div>
+
+          <!-- CTA / Location -->
+          <div class="cta-box fade-up" style="margin-top: 40px;">
+            <div>
+              <h3 style="color:var(--text); margin-bottom:8px;">Visit Us — No Booking Required</h3>
+              <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px;">
+                <div style="font-size:15px; color:var(--text-muted);">📍 123 Camera Lane, Columbus OH 43201</div>
+                <div class="hours-grid" style="margin-top:8px;">
+                  <span class="hours-day">Mon – Sat</span><span class="hours-time">9:00 am – 6:00 pm</span>
+                  <span class="hours-day">Sunday</span><span class="hours-time">11:00 am – 4:00 pm</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="showPage('contact')">Get Directions →</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo
+                  Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: VINTAGE CAMERAS
+============================================================ -->
+  <div class="view" id="view-cameras">
+    <div class="page-wrapper">
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Vintage Cameras</span>
+          </div>
+        </nav>
+      </div>
+
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-label fade-up fade-up-1">
+            <div class="page-hero-label-dot"></div>
+            <span class="label-caps">Pre-Loved Gear</span>
+          </div>
+          <h1 class="fade-up fade-up-2">Pre-Loved<br><em>Film Cameras.</em></h1>
+          <p class="page-hero-sub fade-up fade-up-3">Tested, cleaned, and ready to shoot. Every camera that comes
+            through our door gets inspected in our lab before it goes on the shelf. We only sell gear we'd use
+            ourselves.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Filters -->
+          <div class="fade-up fade-up-1">
+            <div class="filter-row" style="flex-wrap:wrap; gap:10px; row-gap:10px; align-items:center;">
+              <span class="filter-label">Condition:</span>
+              <span class="filter-chip active" onclick="filterCameras(this,'condition','all')">All</span>
+              <span class="filter-chip" onclick="filterCameras(this,'condition','working')">Tested &amp; Working</span>
+              <span class="filter-chip" onclick="filterCameras(this,'condition','asis')">As-Is</span>
+              <div class="filter-sep"></div>
+              <span class="filter-label">Brand:</span>
+              <span class="filter-chip active" onclick="filterCameras(this,'brand','all')">All</span>
+              <span class="filter-chip" onclick="filterCameras(this,'brand','canon')">Canon</span>
+              <span class="filter-chip" onclick="filterCameras(this,'brand','nikon')">Nikon</span>
+              <span class="filter-chip" onclick="filterCameras(this,'brand','pentax')">Pentax</span>
+              <span class="filter-chip" onclick="filterCameras(this,'brand','olympus')">Olympus</span>
+              <span class="filter-chip" onclick="filterCameras(this,'brand','yashica')">Yashica</span>
+            </div>
+          </div>
+
+          <!-- Camera grid -->
+          <div class="grid-3" id="cameraGrid">
+
+            <div class="card fade-up fade-up-1" data-condition="working" data-brand="canon" style="cursor:pointer;"
+              onclick="openCameraDrawer('ae1')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#1a1208 0%,#2e1e0a 100%);height:230px;font-size:32px;">
+              <img src="assets/Gemini_Generated_Image_8l7ec48l7ec48l7e.png">
+              </div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">35mm SLR</span>
+                  <span class="condition-badge working">● Tested &amp; Working</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Canon AE-1 Program</div>
+                <div class="product-meta" style="margin-bottom:14px;">Canon · 1981</div>
+                <div class="product-price-row">
+                  <span class="product-price">$185</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card fade-up fade-up-2" data-condition="working" data-brand="nikon" style="cursor:pointer;"
+              onclick="openCameraDrawer('fm2')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#0a0e18 0%,#121a28 100%);height:230px;font-size:32px;">
+              <img src="assets/ikon m2.jpg">
+              </div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">35mm SLR</span>
+                  <span class="condition-badge working">● Tested &amp; Working</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Nikon FM2</div>
+                <div class="product-meta" style="margin-bottom:14px;">Nikon · 1982</div>
+                <div class="product-price-row">
+                  <span class="product-price">$320</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card fade-up fade-up-3" data-condition="asis" data-brand="pentax" style="cursor:pointer;"
+              onclick="openCameraDrawer('k1000')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#0e1208 0%,#1a2010 100%);height:230px;font-size:32px;">
+              <img src="assets/Gemini_Generated_Image_ha7km9ha7km9ha7k.png"></div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">35mm SLR</span>
+                  <span class="condition-badge asis">● As-Is</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Pentax K1000</div>
+                <div class="product-meta" style="margin-bottom:14px;">Pentax · 1976</div>
+                <div class="product-price-row">
+                  <span class="product-price">$65</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card fade-up fade-up-1" data-condition="working" data-brand="olympus" style="cursor:pointer;"
+              onclick="openCameraDrawer('om1')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#180a0a 0%,#2a1010 100%);height:230px;font-size:32px;">
+              <img src="assets/olympus.jpg"></div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">35mm SLR</span>
+                  <span class="condition-badge working">● Tested &amp; Working</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Olympus OM-1</div>
+                <div class="product-meta" style="margin-bottom:14px;">Olympus · 1972</div>
+                <div class="product-price-row">
+                  <span class="product-price">$195</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card fade-up fade-up-2" data-condition="working" data-brand="yashica" style="cursor:pointer;"
+              onclick="openCameraDrawer('mat124')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#100818 0%,#201030 100%);height:230px;font-size:32px;">
+              <img src="assets/Yashica.jpg"></div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">120 TLR</span>
+                  <span class="condition-badge working">● Tested &amp; Working</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Yashica Mat-124G</div>
+                <div class="product-meta" style="margin-bottom:14px;">Yashica · 1970</div>
+                <div class="product-price-row">
+                  <span class="product-price">$275</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card fade-up fade-up-3" data-condition="asis" data-brand="canon" style="cursor:pointer;"
+              onclick="openCameraDrawer('canonet')">
+              <div class="img-placeholder"
+                style="background:linear-gradient(160deg,#140a02 0%,#241202 100%);height:230px;font-size:32px;">
+              <img src="assets/canon cannont.jpg"></div>
+              <div class="card-body">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <span class="type-badge">35mm Rangefinder</span>
+                  <span class="condition-badge asis">● As-Is</span>
+                </div>
+                <div class="product-name" style="margin-bottom:4px;">Canon Canonet QL17</div>
+                <div class="product-meta" style="margin-bottom:14px;">Canon · 1972</div>
+                <div class="product-price-row">
+                  <span class="product-price">$55</span>
+                  <button class="btn btn-outline btn-sm">View Details</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo
+                  Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     PAGE: CONTACT
+============================================================ -->
+  <div class="view" id="view-contact">
+    <div class="page-wrapper">
+      <div class="container">
+        <nav class="breadcrumb">
+          <div class="breadcrumb-inner">
+            <a onclick="navigate('home'); return false;" href="#home">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current">Contact</span>
+          </div>
+        </nav>
+      </div>
+
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-label fade-up fade-up-1">
+            <div class="page-hero-label-dot"></div>
+            <span class="label-caps">Columbus, Ohio</span>
+          </div>
+          <h1 class="fade-up fade-up-2">Come Visit Us.</h1>
+          <p class="page-hero-sub fade-up fade-up-3">We're a small studio with a big love for photography. Stop by, say
+            hello, or shoot us a message — we love hearing from folks.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="contact-grid fade-up fade-up-2">
+            <!-- Left: info -->
+            <div>
+              <div class="contact-info-block">
+                <div class="contact-item">
+                  <div class="contact-icon">📍</div>
+                  <div>
+                    <div class="contact-item-label">Studio Address</div>
+                    <div class="contact-item-value">123 Camera Lane<br>Columbus, OH 43201</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">📞</div>
+                  <div>
+                    <div class="contact-item-label">Phone</div>
+                    <div class="contact-item-value">(614) 555-0142</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">✉️</div>
+                  <div>
+                    <div class="contact-item-label">Email</div>
+                    <div class="contact-item-value">hello@mcalisterphoto.com</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">🕐</div>
+                  <div>
+                    <div class="contact-item-label">Hours</div>
+                    <div class="contact-item-value">
+                      <div class="hours-grid">
+                        <span class="hours-day">Mon – Sat</span><span class="hours-time">9:00 am – 6:00 pm</span>
+                        <span class="hours-day">Sunday</span><span class="hours-time">11:00 am – 4:00 pm</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="map-placeholder">
+                🗺️ &nbsp; Interactive Map — 123 Camera Lane, Columbus OH
+              </div>
+            </div>
+
+            <!-- Right: form -->
+            <div>
+              <div class="card" style="padding:32px;">
+                <h3 style="margin-bottom:6px; color:var(--text);">Send Us a Message</h3>
+                <p style="font-size:14px; margin-bottom:28px;">We reply within 1 business day — usually faster.</p>
+
+                <div class="form-group">
+                  <label class="form-label">Your Name</label>
+                  <input class="form-input" type="text" placeholder="First and last name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input class="form-input" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">What's This About?</label>
+                  <select class="form-select">
+                    <option value="">Select a topic...</option>
+                    <option>General Question</option>
+                    <option>Film Order / Processing</option>
+                    <option>Custom Framing</option>
+                    <option>Vintage Camera</option>
+                    <option>Passport Photos</option>
+                    <option>Something Else</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your Message</label>
+                  <textarea class="form-textarea" placeholder="Tell us what's on your mind..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center;"
+                  onclick="handleFormSubmit()">Send Message →</button>
+                <p style="font-size:12.5px;text-align:center;margin-top:14px;color:var(--text-dim);">We reply within 1
+                  business day</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ section -->
+          <div style="margin-top: 72px;">
+            <div class="fade-up">
+              <p class="label-caps" style="margin-bottom:10px;">Quick Answers</p>
+              <h2>Common Questions</h2>
+            </div>
+            <div class="faq-grid">
+              <div class="faq-card fade-up fade-up-1">
+                <div class="faq-q">Do you do same-day film processing?</div>
+                <div class="faq-a">Not typically — quality takes time. Most orders are ready in 3–5 business days. Rush
+                  options may be available depending on volume. Give us a call to ask.</div>
+              </div>
+              <div class="faq-card fade-up fade-up-2">
+                <div class="faq-q">Can I order prints online?</div>
+                <div class="faq-a">Yes! Our print orders go through Photo Finale, our fulfillment partner. You'll find
+                  the link at the top of every page. Local pickup is also available.</div>
+              </div>
+              <div class="faq-card fade-up fade-up-3">
+                <div class="faq-q">Do I need an appointment for passport photos?</div>
+                <div class="faq-a">Nope — just walk in during our open hours. The whole thing takes about five minutes.
+                  We keep the background set up all day.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-logo">McAlister <span>Photoworks</span></div>
+              <div class="footer-tagline">A small studio in Columbus with a big love for photography. Film, prints,
+                frames, and everything in between.</div>
+              <div class="footer-social">
+                <div class="footer-social-icon">𝕏</div>
+                <div class="footer-social-icon">📷</div>
+                <div class="footer-social-icon">👤</div>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Products</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Order Prints</span>
+                <span class="footer-link" onclick="showPage('film')">Film Stock</span>
+                <span class="footer-link" onclick="showPage('framing')">Standard Frames</span>
+                <span class="footer-link" onclick="showPage('cameras')">Vintage Cameras</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Services</div>
+              <div class="footer-links">
+                <span class="footer-link" onclick="showPage('film')">Film Processing</span>
+                <span class="footer-link" onclick="showPage('framing')">Custom Framing</span>
+                <span class="footer-link" onclick="showPage('passport')">Passport Photos</span>
+                <span class="footer-link" onclick="window.open('https://photofinale.com','_blank')">Photo
+                  Restoration</span>
+              </div>
+            </div>
+            <div>
+              <div class="footer-col-title">Visit Us</div>
+              <div class="footer-address">
+                123 Camera Lane<br>Columbus, OH 43201<br><br>
+                📞 (614) 555-0142<br>
+                ✉️ hello@mcalisterphoto.com<br><br>
+                Mon–Sat: 9am – 6pm<br>
+                Sunday: 11am – 4pm
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span class="footer-bottom-text">© 2024 McAlister Photoworks. All rights reserved.</span>
+            <div class="footer-bottom-links">
+              <span class="footer-bottom-link">Privacy Policy</span>
+              <span class="footer-bottom-link">Terms of Service</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     CAMERA DETAIL DRAWER (global overlay)
+============================================================ -->
+  
+</main>
+<div class="toast" id="toast"><span>✓</span><span id="toastMsg">Added to cart!</span></div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+  <div class="drawer" id="cameraDrawer">
+    <div class="drawer-header">
+      <span class="label-caps" id="drawerLabel">Product Details</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- filled by JS -->
+    </div>
+    <div class="drawer-footer" id="drawerFooter">
+      <button class="btn btn-primary" id="drawerAddBtn" onclick="addActiveDrawerItemToCart(); closeDrawer();">Add to Cart — <span
+          id="drawerPrice"></span></button>
+      <button class="btn btn-ghost" onclick="showPage('contact'); closeDrawer();">Ask a Question</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
